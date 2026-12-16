@@ -33,8 +33,8 @@ class GdCodeCheckConfigurable : BoundConfigurable("GDScript Code Check") {
             row {
                 comment(
                     "Scores and ranks are the ones <code>gdradon cc</code> from GDScript Toolkit reports. " +
-                        "Whether the hints are shown at all, and where, is set in " +
-                        "Settings | Editor | Inlay Hints | Code vision. " +
+                        "Whether the hints are shown at all, and above or beside the code, follows the " +
+                        "IDE's own Code Vision settings. " +
                         "The limit for the complexity warning is an option of the inspection " +
                         "<i>GDScript | Function is too complex</i>."
                 )

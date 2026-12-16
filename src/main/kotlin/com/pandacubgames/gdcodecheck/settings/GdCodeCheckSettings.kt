@@ -5,6 +5,7 @@ import com.intellij.openapi.components.SimplePersistentStateComponent
 import com.intellij.openapi.components.State
 import com.intellij.openapi.components.Storage
 import com.intellij.openapi.components.service
+import com.intellij.util.xmlb.annotations.Transient
 import com.pandacubgames.gdcodecheck.analysis.Block
 import com.pandacubgames.gdcodecheck.analysis.ClassBlock
 import com.pandacubgames.gdcodecheck.analysis.FunctionBlock
@@ -20,6 +21,7 @@ class GdCodeCheckSettings : SimplePersistentStateComponent<GdCodeCheckSettings.S
         /** Name of the [Rank] from which hints are shown; blocks that rank better get none. */
         var minimumRankName by string(Rank.A.name)
 
+        @get:Transient
         var minimumRank: Rank
             get() = Rank.entries.firstOrNull { it.name == minimumRankName } ?: Rank.A
             set(value) {

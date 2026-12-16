@@ -20,15 +20,12 @@ import javax.swing.JList
  */
 object ComplexityBreakdownPopup {
 
-    private class Row(val label: String, val detail: String, val offset: Int, val icon: Icon? = null)
+    /** @property offset where choosing the row moves the caret */
+    internal class Row(val label: String, val detail: String, val offset: Int, val icon: Icon? = null)
 
     fun show(editor: Editor, event: MouseEvent?, block: Block) {
-        val rows = when (block) {
-            is FunctionBlock -> rowsFor(block)
-            is ClassBlock -> rowsFor(block)
-        }
         val popup = JBPopupFactory.getInstance()
-            .createPopupChooserBuilder(rows)
+            .createPopupChooserBuilder(rowsFor(block))
             .setTitle(titleFor(block))
             .setRenderer(RowRenderer())
             .setNamerForFiltering { it.label }
@@ -37,7 +34,7 @@ object ComplexityBreakdownPopup {
         if (event != null) popup.show(RelativePoint(event)) else popup.showInBestPositionFor(editor)
     }
 
-    private fun titleFor(block: Block): String = when (block) {
+    internal fun titleFor(block: Block): String = when (block) {
         is FunctionBlock -> "${block.name}: complexity ${block.rank} (${block.complexity})"
         is ClassBlock -> when (block.methods.size) {
             0 -> "${block.name}: complexity ${block.rank} (${block.complexity}), no methods"
@@ -45,6 +42,11 @@ object ComplexityBreakdownPopup {
             else -> "${block.name}: complexity ${block.rank} (${block.complexity}), " +
                 "average of ${block.methods.size} methods plus 1"
         }
+    }
+
+    internal fun rowsFor(block: Block): List<Row> = when (block) {
+        is FunctionBlock -> rowsFor(block)
+        is ClassBlock -> rowsFor(block)
     }
 
     /** One row per point of the score: the function itself, then each branch. */
