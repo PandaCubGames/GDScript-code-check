@@ -2,13 +2,14 @@ package com.pandacubgames.gdcodecheck.settings
 
 import com.intellij.openapi.options.BoundConfigurable
 import com.intellij.openapi.ui.DialogPanel
+import com.intellij.ui.ColoredListCellRenderer
 import com.intellij.ui.dsl.builder.bindItem
 import com.intellij.ui.dsl.builder.bindSelected
 import com.intellij.ui.dsl.builder.panel
 import com.intellij.ui.dsl.builder.toNullableProperty
-import com.intellij.ui.dsl.listCellRenderer.textListCellRenderer
 import com.pandacubgames.gdcodecheck.analysis.Rank
 import com.pandacubgames.gdcodecheck.codevision.GdComplexityCodeVisionProvider
+import javax.swing.JList
 
 class GdCodeCheckConfigurable : BoundConfigurable("GDScript Code Check") {
 
@@ -24,7 +25,7 @@ class GdCodeCheckConfigurable : BoundConfigurable("GDScript Code Check") {
                         .comment("A class is scored by the average complexity of its methods.")
                 }
                 row("Show starting from rank:") {
-                    comboBox(Rank.entries, textListCellRenderer("") { describe(it) })
+                    comboBox(Rank.entries, RankRenderer())
                         .bindItem(state::minimumRank.toNullableProperty())
                         .comment("Hides the hint for blocks that rank better than this.")
                 }
@@ -46,8 +47,11 @@ class GdCodeCheckConfigurable : BoundConfigurable("GDScript Code Check") {
         GdComplexityCodeVisionProvider.refreshAllEditors()
     }
 
-    private fun describe(rank: Rank): String {
-        val range = rank.maxComplexity?.let { "${rank.minComplexity}-$it" } ?: "${rank.minComplexity}+"
-        return "${rank.name} ($range): ${rank.description}"
+    private class RankRenderer : ColoredListCellRenderer<Rank>() {
+        override fun customizeCellRenderer(list: JList<out Rank>, value: Rank?, index: Int, selected: Boolean, hasFocus: Boolean) {
+            if (value == null) return
+            val range = value.maxComplexity?.let { "${value.minComplexity}-$it" } ?: "${value.minComplexity}+"
+            append("${value.name} ($range): ${value.description}")
+        }
     }
 }
