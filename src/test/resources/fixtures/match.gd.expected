@@ -1,0 +1,7 @@
+F 5:0 single_branch - A (3)
+F 11:0 literals - B (8)
+F 27:0 guards - B (7)
+F 41:0 structured - B (8)
+F 58:0 nested - C (13)
+F 80:0 one_line_branches - B (7)
+F 89:0 parenthesised_subject - B (8)

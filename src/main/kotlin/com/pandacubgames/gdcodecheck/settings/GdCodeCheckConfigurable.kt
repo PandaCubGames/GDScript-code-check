@@ -1,0 +1,53 @@
+package com.pandacubgames.gdcodecheck.settings
+
+import com.intellij.openapi.options.BoundConfigurable
+import com.intellij.openapi.ui.DialogPanel
+import com.intellij.ui.dsl.builder.bindItem
+import com.intellij.ui.dsl.builder.bindSelected
+import com.intellij.ui.dsl.builder.panel
+import com.intellij.ui.dsl.builder.toNullableProperty
+import com.intellij.ui.dsl.listCellRenderer.textListCellRenderer
+import com.pandacubgames.gdcodecheck.analysis.Rank
+import com.pandacubgames.gdcodecheck.codevision.GdComplexityCodeVisionProvider
+
+class GdCodeCheckConfigurable : BoundConfigurable("GDScript Code Check") {
+
+    override fun createPanel(): DialogPanel {
+        val state = GdCodeCheckSettings.getInstance().state
+        return panel {
+            group("Complexity Hints") {
+                row {
+                    checkBox("Show above functions").bindSelected(state::showFunctions)
+                }
+                row {
+                    checkBox("Show above inner classes").bindSelected(state::showClasses)
+                        .comment("A class is scored by the average complexity of its methods.")
+                }
+                row("Show starting from rank:") {
+                    comboBox(Rank.entries, textListCellRenderer("") { describe(it) })
+                        .bindItem(state::minimumRank.toNullableProperty())
+                        .comment("Hides the hint for blocks that rank better than this.")
+                }
+            }
+            row {
+                comment(
+                    "Scores and ranks are the ones <code>gdradon cc</code> from GDScript Toolkit reports. " +
+                        "Whether the hints are shown at all, and where, is set in " +
+                        "Settings | Editor | Inlay Hints | Code vision. " +
+                        "The limit for the complexity warning is an option of the inspection " +
+                        "<i>GDScript | Function is too complex</i>."
+                )
+            }
+        }
+    }
+
+    override fun apply() {
+        super.apply()
+        GdComplexityCodeVisionProvider.refreshAllEditors()
+    }
+
+    private fun describe(rank: Rank): String {
+        val range = rank.maxComplexity?.let { "${rank.minComplexity}-$it" } ?: "${rank.minComplexity}+"
+        return "${rank.name} ($range): ${rank.description}"
+    }
+}

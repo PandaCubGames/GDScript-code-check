@@ -1,0 +1,46 @@
+<idea-plugin>
+    <id>com.pandacubgames.gdcodecheck</id>
+    <name>GDScript Code Check</name>
+    <vendor url="https://github.com/PandaCubGames">Panda Cub Games</vendor>
+
+    <description><![CDATA[
+        <p>
+            Shows the cyclomatic complexity of GDScript code right in the editor, the way Code Vision
+            shows usages: a hint above every function and inner class with its score and rank.
+        </p>
+        <p>
+            The numbers are the ones <code>gdradon cc</code> from
+            <a href="https://github.com/Scony/godot-gdscript-toolkit">GDScript Toolkit</a> reports,
+            computed by the plugin itself, so neither Python nor gdtoolkit has to be installed.
+        </p>
+        <ul>
+            <li>Hints update as you type and are coloured by rank, from A (simple) to F (error-prone).</li>
+            <li>Click a hint to see every branch that adds to the score, and jump to it.</li>
+            <li>An inspection warns about functions above a complexity limit of your choice.</li>
+        </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.pandacubgames.gdcodecheck.settings.GdCodeCheckSettings"/>
+        <applicationConfigurable
+                parentId="tools"
+                id="com.pandacubgames.gdcodecheck.settings"
+                instance="com.pandacubgames.gdcodecheck.settings.GdCodeCheckConfigurable"
+                displayName="GDScript Code Check"/>
+
+        <codeInsight.codeVisionProvider
+                implementation="com.pandacubgames.gdcodecheck.codevision.GdComplexityCodeVisionProvider"/>
+        <config.codeVisionGroupSettingProvider
+                implementation="com.pandacubgames.gdcodecheck.codevision.GdComplexityCodeVisionSettingProvider"/>
+
+        <localInspection
+                shortName="GdScriptCyclomaticComplexity"
+                displayName="Function is too complex"
+                groupName="GDScript"
+                enabledByDefault="true"
+                level="WEAK WARNING"
+                implementationClass="com.pandacubgames.gdcodecheck.inspection.GdComplexityInspection"/>
+    </extensions>
+</idea-plugin>

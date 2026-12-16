@@ -1,0 +1,6 @@
+F 12:0 _ready - A (2)
+F 26:0 lambda_assigned_to_variable - A (3)
+F 40:0 lambda_as_argument - A (1)
+F 53:0 nested_lambdas - A (1)
+F 64:0 lambda_at_end_of_branch - A (3)
+F 76:0 one_line_lambdas - A (2)

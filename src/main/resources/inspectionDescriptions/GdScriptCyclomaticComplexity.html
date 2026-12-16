@@ -1,0 +1,24 @@
+<html>
+<body>
+Reports GDScript functions whose cyclomatic complexity is above the configured limit.
+<p>
+  The score is the one <code>gdradon cc</code> from GDScript Toolkit prints. A function starts at 1, and
+  each <code>if</code>, <code>elif</code>, <code>while</code>, <code>for</code>, <code>match</code> and
+  <code>match</code> branch adds 1. <code>else</code>, boolean operators, the ternary <code>if</code>
+  and code inside lambdas add nothing.
+</p>
+<table>
+  <tr><th>Score</th><th>Rank</th><th>Meaning</th></tr>
+  <tr><td>1&ndash;5</td><td>A</td><td>low risk, simple block</td></tr>
+  <tr><td>6&ndash;10</td><td>B</td><td>low risk, well structured and stable block</td></tr>
+  <tr><td>11&ndash;20</td><td>C</td><td>moderate risk, slightly complex block</td></tr>
+  <tr><td>21&ndash;30</td><td>D</td><td>more than moderate risk, more complex block</td></tr>
+  <tr><td>31&ndash;40</td><td>E</td><td>high risk, complex block</td></tr>
+  <tr><td>41+</td><td>F</td><td>very high risk, error-prone block</td></tr>
+</table>
+<!-- tooltip end -->
+<p>
+  The default limit of 10 reports every function ranked C or worse.
+</p>
+</body>
+</html>
