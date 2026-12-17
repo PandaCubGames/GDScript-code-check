@@ -101,6 +101,9 @@ solution behind it, and the plugin uses nothing Rider-specific.
 Every push to `main` and every pull request runs `./gradlew check buildPlugin` on GitHub Actions
 (`.github/workflows/build.yml`) and keeps the zip as a build artifact.
 
+[Gitleaks](https://github.com/gitleaks/gitleaks) (`.github/workflows/gitleaks.yml`) checks the commits of
+every push and pull request for secrets committed by accident, and the whole history once a week.
+
 ### Releasing
 
 Push a tag that starts with `v`; the tag is the version of the plugin:
