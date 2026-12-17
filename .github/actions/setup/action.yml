@@ -1,0 +1,25 @@
+name: Set up the build
+description: Frees disk space for the IDE downloads and installs the JDK and Gradle.
+
+runs:
+  using: composite
+  steps:
+    # Rider and IntelliJ IDEA take about 22 GB once downloaded and unpacked, more than a hosted
+    # runner has free. These preinstalled toolchains are not used by the build.
+    - name: Free disk space
+      shell: bash
+      run: |
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+        df -h /
+
+    - name: Set up JDK 25
+      uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: 25
+
+    # The cache stays off: the IDE downloads are far larger than what GitHub's cache is meant for.
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@v6
+      with:
+        cache-disabled: true

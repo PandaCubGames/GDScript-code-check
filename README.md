@@ -66,14 +66,16 @@ An inner class scores the average complexity of its methods, plus 1 when it has 
 
 ## Installing
 
-Build the plugin and install the zip from disk:
+Download the zip from the latest [release](https://github.com/PandaCubGames/GDScript-code-check/releases).
+In Rider, open *Settings | Plugins*, click the gear icon, choose *Install Plugin from Disk…* and pick the zip.
+
+To build it yourself instead:
 
 ```bash
 ./gradlew buildPlugin
 ```
 
-The archive is written to `build/distributions/`. In Rider, open *Settings | Plugins*, click the gear icon,
-choose *Install Plugin from Disk…* and pick the zip.
+The archive is written to `build/distributions/`.
 
 The plugin supports Rider 2025.3 and later. It only uses the IntelliJ Platform, so it also loads in other
 JetBrains IDEs of the same versions.
@@ -93,6 +95,28 @@ Building needs a JDK 25, because Rider 2026.3 runs on Java 25. The plugin's own 
 
 The IDE tests run in IntelliJ IDEA rather than Rider: Rider cannot open a project in tests without a .NET
 solution behind it, and the plugin uses nothing Rider-specific.
+
+### Continuous integration
+
+Every push to `main` and every pull request runs `./gradlew check buildPlugin` on GitHub Actions
+(`.github/workflows/build.yml`) and keeps the zip as a build artifact.
+
+### Releasing
+
+Push a tag that starts with `v`; the tag is the version of the plugin:
+
+```bash
+git tag v0.2.0
+```
+
+```bash
+git push origin v0.2.0
+```
+
+`.github/workflows/release.yml` then runs the tests, builds `gdscript-code-check-0.2.0.zip` and publishes a
+GitHub release with the zip attached. The release notes are written automatically: GitHub's summary of the
+merged pull requests, followed by the list of commits since the previous tag. A tag with a hyphen, such as
+`v1.0.0-beta1`, is published as a pre-release.
 
 ### Layout
 

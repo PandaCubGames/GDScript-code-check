@@ -1,0 +1,12 @@
+# Headings GitHub uses when it writes release notes from merged pull requests.
+changelog:
+  categories:
+    - title: Features
+      labels:
+        - enhancement
+    - title: Fixes
+      labels:
+        - bug
+    - title: Other changes
+      labels:
+        - "*"
