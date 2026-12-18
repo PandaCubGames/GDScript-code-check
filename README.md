@@ -25,12 +25,29 @@ reports. The plugin computes them itself, so neither Python nor gdtoolkit has to
 - **Inspection** *GDScript | Function is too complex*: a weak warning on functions above a limit
   (10 by default, which reports rank C and worse). Because it is a regular inspection, *Code | Inspect Code*
   gives a project-wide report.
+- **Project overview**: the *GDScript Complexity* tool window lists the scripts of the project that are at a
+  chosen rank or worse. See [below](#finding-the-scripts-under-a-rank).
 - **Settings** under *Tools | GDScript Code Check*: show hints for functions, for inner classes, and only
   from a given rank upwards. Whether Code Vision hints appear above or beside the code follows the IDE's
   own Code Vision settings.
 
 GDScript files are recognised by the `.gd` extension, so the plugin works with Rider's bundled Godot
 support, with other GDScript plugins, and without any.
+
+## Finding the scripts under a rank
+
+The *GDScript Complexity* tool window, at the bottom of the IDE in projects that contain `.gd` files,
+answers "which of my scripts are at C or worse?".
+
+- Pick a rank in **Show rank**. The list shows every script at that rank or worse, worst first: choosing
+  C lists C, D, E and F, and choosing A lists everything.
+- A script takes the rank of its most complex function or inner class. Scripts without any function
+  have nothing to rank and are not listed.
+- Expand a script to see the functions and classes that put it there, with their rank, score and line.
+  Double-click a row, or press Enter, to open it.
+- **Show addons** hides or shows scripts under `addons` folders, where Godot keeps third-party plugins.
+- The project is scanned when the window opens. Press **Refresh** to scan again; open files are scored
+  as they are in the editor, unsaved changes included.
 
 ## How the score is computed
 
@@ -88,7 +105,7 @@ Building needs a JDK 25, because Rider 2026.3 runs on Java 25. The plugin's own 
 | --- | --- |
 | `./gradlew runIde` | Starts Rider with the plugin installed |
 | `./gradlew test` | Analyzer tests, including the comparison with gdradon |
-| `./gradlew testIdea` | Tests that need a running IDE: hints, inspection, settings |
+| `./gradlew testIdea` | Tests that need a running IDE: hints, inspection, settings, tool window |
 | `./gradlew check` | Both of the above |
 | `./gradlew verifyPlugin` | JetBrains Plugin Verifier against the oldest and newest supported Rider |
 | `./gradlew buildPlugin` | Builds the installable zip |
@@ -126,6 +143,7 @@ merged pull requests, followed by the list of commits since the previous tag. A 
 - `analysis/` – the scorer. Plain Kotlin with no IDE dependencies: a lexer that splits a script into
   logical lines, and an indentation-driven parser that finds functions, classes and branches.
 - `codevision/` – the hints and the breakdown popup.
+- `report/` – the project-wide scan and the *GDScript Complexity* tool window.
 - `inspection/` – the complexity warning.
 - `settings/` – the settings page and its stored state.
 

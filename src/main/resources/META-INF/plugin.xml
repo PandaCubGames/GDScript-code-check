@@ -17,6 +17,8 @@
             <li>Hints update as you type and are coloured by rank, from A (simple) to F (error-prone).</li>
             <li>Click a hint to see every branch that adds to the score, and jump to it.</li>
             <li>An inspection warns about functions above a complexity limit of your choice.</li>
+            <li>The <b>GDScript Complexity</b> tool window lists the scripts of the project at a chosen
+                rank or worse, with the functions that put them there.</li>
         </ul>
     ]]></description>
 
@@ -34,6 +36,12 @@
                 implementation="com.pandacubgames.gdcodecheck.codevision.GdComplexityCodeVisionProvider"/>
         <config.codeVisionGroupSettingProvider
                 implementation="com.pandacubgames.gdcodecheck.codevision.GdComplexityCodeVisionSettingProvider"/>
+
+        <toolWindow
+                id="GDScript Complexity"
+                anchor="bottom"
+                icon="/icons/complexityToolWindow.svg"
+                factoryClass="com.pandacubgames.gdcodecheck.report.GdComplexityToolWindowFactory"/>
 
         <localInspection
                 shortName="GdScriptCyclomaticComplexity"
